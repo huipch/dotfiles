@@ -5,7 +5,7 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_PACKAGES=(
   "code-oss" "bash" "bat" "bin" "chromium" "electron" "fastfetch"
   "fcitx5" "fish" "git" "gtk" "hypr" "keyd" "kitty"
-  "nvim" "paru" "qtile" "rime" "starship" "stow"
+  "niri" "nvim" "paru" "qtile" "rime" "starship" "stow"
   "waybar" "wofi" "x11" "zathura"
 )
 MANUAL_PACKAGES=(

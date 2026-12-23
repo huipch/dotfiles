@@ -77,6 +77,7 @@ The repository currently contains these packages:
 | `hypr` | Hyprland configuration |
 | `keyd` | Keyd configuration, including `/etc/keyd` |
 | `kitty` | Kitty configuration |
+| `niri` | Niri compositor configuration |
 | `nvim` | Neovim configuration in `~/.config/nvim` |
 | `paru` | Paru configuration |
 | `qtile` | Qtile configuration |
@@ -205,6 +206,8 @@ Other useful environment variables passed to hooks:
 
 - `chromium` and `electron` use post-install hooks to manage
   `~/.config/*-flags.conf` based on whether the current session is Wayland.
+- `niri` starts Waybar with `~/.config/waybar/config-niri.jsonc` so the
+  Hyprland-specific default Waybar config can remain unchanged.
 - `nvim` now deploys directly to `~/.config/nvim`.
 - `stow` is a regular package in this repository and can install
   `~/.stow-global-ignore`, but deployment-time ignore behavior is controlled by
