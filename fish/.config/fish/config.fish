@@ -1,12 +1,15 @@
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew
+    if test -x $brew_bin
+        $brew_bin shellenv | source
+        break
+    end
+end
+
 if test -f ~/.zshenv
     source ~/.zshenv
 end
 
 if status is-interactive
-    if test -x /opt/homebrew/bin/brew
-        /opt/homebrew/bin/brew shellenv | source
-    end
-
     starship init fish | source
     zoxide init fish | source
 end
@@ -47,3 +50,6 @@ end
 
 # In kitty with DoomOne, autosuggestions are too faint, so darken them a bit.
 # set -g fish_color_autosuggestion "888"
+
+# Added by Antigravity CLI installer
+set -gx PATH "$HOME/.local/bin" $PATH

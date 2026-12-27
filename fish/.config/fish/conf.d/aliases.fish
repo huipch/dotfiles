@@ -1,8 +1,6 @@
 alias falias='vim ~/.config/fish/conf.d/aliases.fish'
 alias fexport='vim ~/.config/fish/conf.d/export.fish'
 
-alias proj='cd ~/dev/projects'
-alias notes='cd ~/own/obsidian/notes/'
 alias dotfiles='cd ~/dotfiles/'
 
 # Colorize grep output (good for log files)
@@ -11,12 +9,7 @@ alias egrep 'egrep --color=auto'
 alias fgrep 'fgrep --color=auto'
 
 alias vim='nvim'
-alias vimk='NVIM_APPNAME=nvim-kickstart nvim'
-alias viml='NVIM_APPNAME=nvim-lazyvim nvim'
-alias vims='NVIM_APPNAME=nvim-slef nvim'
 
-# alias ll 'eza -lAg --git --icons --group-directories-first'
-# alias llm 'eza -lAg --git --icons --group-directories-first --sort modified'
 alias ll 'eza -lAg --git --group-directories-first'
 alias llm 'eza -lAg --git --group-directories-first --sort modified'
 alias tree 'eza -Ta --icons --ignore-glob="node_modules|.git|.vscode|.DS_Store"'
@@ -30,8 +23,6 @@ alias parus='paru -S'
 alias paruss='paru -Ss'
 alias parur='paru -Rsc'
 alias paraq='paru -Q'
-
-alias vim-lazy='NVIM_APPNAME="nvim-lazy" nvim'
 
 alias gst='git status'
 alias gcmsg='git commit -m'
