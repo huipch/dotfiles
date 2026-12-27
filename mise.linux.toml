@@ -1,5 +1,7 @@
 # Linux only
 [dotfile_groups]
+bash = { manifest = "git" }
+bin = { manifest = "git" }
 chromium = { manifest = "git" }
 electron = { manifest = "git" }
 fastfetch = { manifest = "git" }
