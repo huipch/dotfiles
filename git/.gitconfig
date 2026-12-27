@@ -28,3 +28,5 @@
     cmd = difft "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
 [push]
 	autoSetupRemote = true
+[safe]
+	bareRepository = explicit
