@@ -1,0 +1,34 @@
+# Ghostty config — read by cmux for terminal rendering.
+# cmux delegates terminal font/colors to ~/.config/ghostty/config.
+# After editing, run: cmux reload-config
+# Mirrors the active kitty appearance (font + One Half Dark theme).
+
+# Fonts (kitty: font_family MonaspiceNe Nerd Font / font_size 15.0)
+# Primary = Latin/symbols; PingFang SC is the CJK fallback (Monaspice has no
+# CJK glyphs, so without this Ghostty auto-picks an ugly fallback for 中文).
+font-family = MonaspiceNe Nerd Font
+# font-family = FiraCode Nerd Font Mono
+# font-family = IoskeleyMonoTerm Nerd Font
+font-family = JetBrainsMono Nerd Font
+font-family = PingFang SC
+font-size = 13
+# Ghostty renders thinner than kitty on macOS; thicken to match kitty's weight.
+font-thicken = true
+
+# Shell (kitty: shell fish). macOS GUI apps default to /bin/zsh, so force fish.
+command = /opt/homebrew/bin/fish
+
+# Window padding (kitty: window_margin_width 3)
+window-padding-x = 3
+window-padding-y = 3
+
+# Theme: One Half Dark (kitty: include One Half Dark.conf).
+# Ghostty's built-in theme has an identical palette/bg/fg to kitty's, so use it
+# directly instead of duplicating all 16 palette entries.
+# theme = Gruvbox Dark
+# theme = dark:gruvbox-dark,light:gruvbox-light
+theme = One Half Dark
+
+# Override the theme's muted selection with kitty's lemon-chiffon highlight.
+selection-foreground = #000000
+selection-background = #fffacd

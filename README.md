@@ -63,6 +63,7 @@ The repository currently contains these packages:
 | Package | Description |
 |--------|-------------|
 | `code-oss` | Code - OSS editor settings |
+| `alacritty` | Alacritty terminal configuration (macOS) |
 | `bash` | Bash configuration |
 | `bat` | `bat` configuration |
 | `bin` | Custom scripts in `~/.local/bin` |
@@ -72,6 +73,7 @@ The repository currently contains these packages:
 | `fcitx5` | Fcitx5 configuration |
 | `firefox` | Firefox `userChrome.css` template; install manually into the correct profile |
 | `fish` | Fish shell configuration |
+| `ghostty` | Ghostty terminal configuration (macOS) |
 | `git` | Git configuration |
 | `gtk` | GTK configuration |
 | `hypr` | Hyprland configuration |

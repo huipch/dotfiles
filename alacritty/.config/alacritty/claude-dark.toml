@@ -1,0 +1,40 @@
+# Claude Dark — Alacritty theme, calibrated against claude.ai dark mode tokens
+# Token source: tweakcn claude theme (oklch sampled from claude.ai), converted to sRGB hex
+# ANSI green/yellow/blue/magenta/cyan have no official claude.ai equivalents;
+# harmonized values from MarceloCajueiro/claude-terminal-theme (MIT)
+#
+# Activate by adding to alacritty.toml (and removing the inline [colors.*] blocks):
+#   [general]
+#   import = ["~/.config/alacritty/claude-dark.toml"]
+
+[colors.primary]
+background = "#262624"
+foreground = "#c3c0b6"
+
+[colors.cursor]
+cursor = "#d97757"
+text = "#ffffff"
+
+[colors.selection]
+text = "#faf9f5"
+background = "#3e3e38"
+
+[colors.normal]
+black   = "#262624"
+red     = "#ef4444"
+green   = "#788c5d"
+yellow  = "#c9a96e"
+blue    = "#6a9bcc"
+magenta = "#9b7ea4"
+cyan    = "#6aaa96"
+white   = "#c3c0b6"
+
+[colors.bright]
+black   = "#52514a"
+red     = "#d97757"
+green   = "#92a87a"
+yellow  = "#d9be8a"
+blue    = "#85b3d9"
+magenta = "#b298b8"
+cyan    = "#84bfae"
+white   = "#faf9f5"
