@@ -1,7 +1,7 @@
 \.DS_Store
 *.log
 app.lock
-lazy-lock.json
+nvim/.config/nvim-kickstart/
 
 __pycache__/
 
