@@ -12,9 +12,7 @@ files say which machines get which directories:
 |---|---|
 | `mise.toml` | Every machine, with the personal `.gitconfig` |
 | `mise.linux.toml`, `mise.macos.toml` | That system only, detected automatically |
-| `mise.work.toml` | Work machines only. Replaces `.gitconfig` and adds fish files, both from `~/.dotfiles-work` |
-
-Work config is private and is not stored in this repository.
+| `mise.local.toml` | This machine only, not in git. A group with the same name replaces the one above, a new name adds to it |
 
 ## New machine
 
@@ -25,13 +23,8 @@ Work config is private and is not stored in this repository.
    cd ~/dotfiles
    ```
 
-2. Work machine only. Put the work config in `~/.dotfiles-work`, as `git/.gitconfig`
-   and `fish/.config/fish/conf.d/*.fish`, then mark the machine. Without the mark it
-   gets the personal `.gitconfig`:
-
-   ```sh
-   echo 'env = ["work"]' > .miserc.local.toml
-   ```
+2. Optional. If this machine needs something different, for example another
+   `.gitconfig`, put it in `mise.local.toml`.
 
 3. Linux only. Fetch the zathura theme:
 
@@ -51,7 +44,7 @@ Work config is private and is not stored in this repository.
    again.
 
 5. Linux with keyd only. Copy the keyd config to `/etc/keyd` and restart keyd. This
-   needs `sudo` and overwrites files with the same name:
+   needs `sudo` and replaces everything in `/etc/keyd`:
 
    ```sh
    mise bootstrap
