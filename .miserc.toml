@@ -1,3 +1,2 @@
-# Detect macOS or Linux automatically.
-# Work machines also need env = ["work"] in .miserc.local.toml
+# Load mise.macos.toml or mise.linux.toml automatically
 auto_env = true
