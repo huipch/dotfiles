@@ -7,7 +7,9 @@ DIR=${1:-.} # default to current directory
 find "$DIR" -type f -printf "%i %p\n" |
   awk '
 {
-    inode[$1] = inode[$1] ? inode[$1] "\n" $2 : $2
+    id = $1
+    sub(/^[0-9]+ /, "") # keep the whole path, it may contain spaces
+    inode[id] = inode[id] ? inode[id] "\n" $0 : $0
 }
 END {
     for (i in inode) {
