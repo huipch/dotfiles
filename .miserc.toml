@@ -1,0 +1,3 @@
+# Detect macOS or Linux automatically.
+# Work machines also need env = ["work"] in .miserc.local.toml
+auto_env = true

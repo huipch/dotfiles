@@ -1,0 +1,29 @@
+# Linux only
+[dotfile_groups]
+chromium = { manifest = "git" }
+electron = { manifest = "git" }
+fastfetch = { manifest = "git" }
+fcitx5 = { manifest = "git" }
+gtk = { manifest = "git" }
+hypr = { manifest = "git" }
+keyd = { manifest = "git", exclude = ["/root"] }
+niri = { manifest = "git" }
+paru = { manifest = "git" }
+qtile = { manifest = "git" }
+rime = { manifest = "git" }
+waybar = { manifest = "git" }
+wofi = { manifest = "git" }
+x11 = { manifest = "git" }
+# No manifest here, git does not list the files of the theme submodule
+zathura = { exclude = [".git", "README.md", "LICENSE"] }
+
+# keyd runs as root, so give it root-owned copies. Runs only with `mise bootstrap`
+[bootstrap.hooks.final]
+run = '''
+command -v keyd >/dev/null || exit 0
+if [ -L /etc/keyd ]; then sudo rm /etc/keyd; fi
+sudo install -d /etc/keyd
+sudo cp --remove-destination "{{config_root}}"/keyd/root/etc/keyd/* /etc/keyd/
+sudo systemctl enable keyd
+sudo systemctl restart keyd
+'''
