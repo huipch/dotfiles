@@ -58,7 +58,9 @@ cleanup_old_backups() {
     return 0
   fi
 
-  mapfile -t backups < <(ls -1dt "$BACKUP_ROOT"/backup_* 2>/dev/null || true)
+  while IFS= read -r line; do
+    backups+=("$line")
+  done < <(ls -1dt "$BACKUP_ROOT"/backup_* 2>/dev/null || true)
   if [[ ${#backups[@]} -le $MAX_BACKUPS ]]; then
     return 0
   fi
