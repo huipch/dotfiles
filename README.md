@@ -26,13 +26,7 @@ files say which machines get which directories:
 2. Optional. If this machine needs something different, for example another
    `.gitconfig`, put it in `mise.local.toml`.
 
-3. Linux only. Fetch the zathura theme:
-
-   ```sh
-   git submodule update --init
-   ```
-
-4. Preview, then link everything:
+3. Preview, then link everything:
 
    ```sh
    mise trust --all
@@ -43,7 +37,7 @@ files say which machines get which directories:
    mise does not overwrite existing files. If it lists any, move them away and run it
    again.
 
-5. Linux with keyd only. Copy the keyd config to `/etc/keyd` and restart keyd. This
+4. Linux with keyd only. Copy the keyd config to `/etc/keyd` and restart keyd. This
    replaces everything in `/etc/keyd`, and asks for `sudo` only if something changed:
 
    ```sh

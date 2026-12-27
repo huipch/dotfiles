@@ -7,6 +7,11 @@
 	autocrlf = false
 [push]
 	default = simple
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[merge]
+	conflictStyle = zdiff3
 [color]
 	ui = auto
 [diff]
@@ -26,7 +31,5 @@
     prompt = false
 [difftool "difftastic"]
     cmd = difft "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
-[push]
-	autoSetupRemote = true
 [safe]
 	bareRepository = explicit

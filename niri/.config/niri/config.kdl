@@ -111,6 +111,8 @@ spawn-at-startup "firefox"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
 spawn-at-startup "thunderbird"
 spawn-at-startup "nm-applet"
+// Lock after 15 minutes, before sleep, and on `loginctl lock-session`
+spawn-sh-at-startup "swayidle -w timeout 900 'pidof swaylock || swaylock -f' before-sleep 'pidof swaylock || swaylock -f' lock 'pidof swaylock || swaylock -f'"
 
 hotkey-overlay {
 }
@@ -140,7 +142,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"firefox$"# title="^Firefox - Sharing Indicator$"
+    match app-id=r#"firefox$"# title="^Firefox — Sharing Indicator$"
     open-floating true
 }
 

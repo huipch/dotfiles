@@ -16,8 +16,7 @@ rime = { manifest = "git" }
 waybar = { manifest = "git" }
 wofi = { manifest = "git" }
 x11 = { manifest = "git" }
-# No manifest here, git does not list the files of the theme submodule
-zathura = { exclude = [".git", "README.md", "LICENSE"] }
+zathura = { manifest = "git" }
 
 # keyd runs as root, so give it root-owned copies. Runs only with `mise bootstrap`
 # Replaces all of /etc/keyd, so files deleted here are deleted there too
