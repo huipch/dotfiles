@@ -27,7 +27,8 @@ return {
           end
 
           map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
-          map('gr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
+          -- nowait: do not wait for Neovim's built-in grn, gra, grr, gri and grt
+          vim.keymap.set('n', 'gr', require('telescope.builtin').lsp_references, { buffer = event.buf, nowait = true, desc = 'LSP: [G]oto [R]eferences' })
           map('gI', require('telescope.builtin').lsp_implementations, '[G]oto [I]mplementation')
           -- gy (not gt) to avoid clobbering vim's built-in tab navigation (gt/gT)
           map('gy', require('telescope.builtin').lsp_type_definitions, '[G]oto T[y]pe Definition')

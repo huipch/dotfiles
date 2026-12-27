@@ -19,7 +19,7 @@ return {
         function() require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ') end,
         desc = 'Debug: Set Breakpoint with Condition',
       },
-      { '<leader>bc', function() require('dap').clear_breakpoints() end, desc = 'Debug: [C]lear all breakpoints' },
+      { '<leader>dc', function() require('dap').clear_breakpoints() end, desc = 'Debug: [C]lear all breakpoints' },
       { '<leader>du', function() require('dapui').toggle() end, desc = 'Debug: Toggle UI' },
       {
         '<leader>dq',
