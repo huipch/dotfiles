@@ -10,3 +10,4 @@ fish/.config/fish/functions/*.local.fish
 
 # Overrides for this machine only
 mise.local.toml
+/local/
