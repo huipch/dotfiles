@@ -51,4 +51,5 @@ end
 # In kitty with DoomOne, autosuggestions are too faint, so darken them a bit.
 # set -g fish_color_autosuggestion "888"
 
-set -gx PATH "$HOME/.local/bin" $PATH
+# Custom scripts from bin/
+fish_add_path --global --move --path $HOME/.local/bin
