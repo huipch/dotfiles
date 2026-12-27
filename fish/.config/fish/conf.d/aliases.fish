@@ -36,3 +36,5 @@ alias gch='git checkout'
 alias gskipped="git ls-files -t | grep '^S '"
 
 alias suvim='sudo -e'
+
+alias cage '/Applications/Cage.app/Contents/Resources/cage'

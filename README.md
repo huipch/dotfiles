@@ -62,7 +62,6 @@ The repository currently contains these packages:
 
 | Package | Description |
 |--------|-------------|
-| `code-oss` | Code - OSS editor settings |
 | `alacritty` | Alacritty terminal configuration (macOS) |
 | `bash` | Bash configuration |
 | `bat` | `bat` configuration |
