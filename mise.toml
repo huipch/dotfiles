@@ -1,0 +1,16 @@
+# Every machine. mise.work.toml replaces git on work machines
+min_version = "2026.12.0"
+
+[settings]
+dotfiles.root = "{{config_root}}"
+
+# Link only files that are in git, so .DS_Store and other local files are skipped
+[dotfile_groups]
+bash = { manifest = "git" }
+bat = { manifest = "git" }
+bin = { manifest = "git" }
+fish = { manifest = "git", exclude = [".gitignore", "macos.fish"] }
+git = { manifest = "git" }
+kitty = { manifest = "git" }
+nvim = { manifest = "git" }
+starship = { manifest = "git" }
