@@ -20,12 +20,16 @@ x11 = { manifest = "git" }
 zathura = { exclude = [".git", "README.md", "LICENSE"] }
 
 # keyd runs as root, so give it root-owned copies. Runs only with `mise bootstrap`
+# Replaces all of /etc/keyd, so files deleted here are deleted there too
 [bootstrap.hooks.final]
 run = '''
 command -v keyd >/dev/null || exit 0
-if [ -L /etc/keyd ]; then sudo rm /etc/keyd; fi
-sudo install -d /etc/keyd
-sudo cp --remove-destination "{{config_root}}"/keyd/root/etc/keyd/* /etc/keyd/
+# Already up to date: stop here, without sudo
+if [ ! -L /etc/keyd ] && diff -r "{{config_root}}/keyd/root/etc/keyd" /etc/keyd >/dev/null 2>&1; then exit 0; fi
+sudo rm -rf /etc/keyd.new
+sudo cp -r "{{config_root}}/keyd/root/etc/keyd" /etc/keyd.new
+sudo rm -rf /etc/keyd
+sudo mv /etc/keyd.new /etc/keyd
 sudo systemctl enable keyd
 sudo systemctl restart keyd
 '''

@@ -8,5 +8,5 @@ __pycache__/
 fcitx5/.config/fcitx5/conf/
 fish/.config/fish/functions/*.local.fish
 
-# Marks this machine as a work machine
-.miserc.local.toml
+# Overrides for this machine only
+mise.local.toml
