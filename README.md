@@ -62,7 +62,6 @@ The repository currently contains these packages:
 
 | Package | Description |
 |--------|-------------|
-| `alacritty` | Alacritty terminal configuration (macOS) |
 | `bash` | Bash configuration |
 | `bat` | `bat` configuration |
 | `bin` | Custom scripts in `~/.local/bin` |
