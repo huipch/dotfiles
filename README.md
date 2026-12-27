@@ -72,7 +72,6 @@ The repository currently contains these packages:
 | `fcitx5` | Fcitx5 configuration |
 | `firefox` | Firefox `userChrome.css` template; install manually into the correct profile |
 | `fish` | Fish shell configuration |
-| `ghostty` | Ghostty terminal configuration (macOS) |
 | `git` | Git configuration |
 | `gtk` | GTK configuration |
 | `hypr` | Hyprland configuration |

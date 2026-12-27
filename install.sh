@@ -4,7 +4,7 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_PACKAGES=(
   "alacritty" "bash" "bat" "bin" "chromium" "electron" "fastfetch"
-  "fcitx5" "fish" "ghostty" "git" "gtk" "hypr" "keyd" "kitty"
+  "fcitx5" "fish" "git" "gtk" "hypr" "keyd" "kitty"
   "niri" "nvim" "paru" "qtile" "rime" "starship" "stow"
   "waybar" "wofi" "x11" "zathura"
 )

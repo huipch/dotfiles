@@ -51,5 +51,4 @@ end
 # In kitty with DoomOne, autosuggestions are too faint, so darken them a bit.
 # set -g fish_color_autosuggestion "888"
 
-# Added by Antigravity CLI installer
 set -gx PATH "$HOME/.local/bin" $PATH
