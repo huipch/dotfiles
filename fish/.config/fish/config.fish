@@ -5,10 +5,6 @@ for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew
     end
 end
 
-if test -f ~/.zshenv
-    source ~/.zshenv
-end
-
 if status is-interactive
     starship init fish | source
     zoxide init fish | source
