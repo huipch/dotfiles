@@ -90,3 +90,8 @@
   z-index: 1;
 }
 */
+
+/* Hide the Firefox sidebar panel header. */
+#sidebar-panel-header {
+  display: none !important;
+}

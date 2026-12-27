@@ -1,12 +1,18 @@
--- tree-sitter-cli install needed
+-- Requires the `tree-sitter` CLI on PATH for parser compilation.
+-- Homebrew's `tree-sitter` formula only ships the C library, not the CLI.
+-- Install the CLI separately, e.g.: `npm install -g tree-sitter-cli`
 return {
-  { -- Highlight, edit, and navigate code
+  {
     'nvim-treesitter/nvim-treesitter',
-    branch = "main",
+    branch = 'main',
     lazy = false,
-    build = ':TSUpdate',
-    opts = {
-      ensure_installed = {
+    build = function() require('nvim-treesitter').update() end,
+    config = function()
+      require('nvim-treesitter').setup {
+        install_dir = vim.fn.stdpath 'data' .. '/site',
+      }
+
+      local ensure_installed = {
         'bash',
         'c',
         'cpp',
@@ -27,29 +33,28 @@ return {
         'luadoc',
         'markdown',
         'markdown_inline',
-        -- python
         'ninja',
         'rst',
         'query',
         'vim',
         'vimdoc',
-      },
-      -- Autoinstall languages that are not installed
-      auto_install = true,
-      highlight = {
-        enable = true,
-        -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-        --  If you are experiencing weird indenting issues, add the language to
-        --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-        additional_vim_regex_highlighting = { 'ruby' },
-      },
-      indent = { enable = true, disable = { 'ruby' } },
-    },
-    -- There are additional nvim-treesitter modules that you can use to interact
-    -- with nvim-treesitter. You should go explore a few and see what interests you:
-    --
-    --    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
-    --    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
-    --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+      }
+
+      require('nvim-treesitter').install(ensure_installed)
+
+      local filetypes = vim.iter(ensure_installed)
+        :map(function(lang) return vim.treesitter.language.get_filetypes(lang) end)
+        :flatten()
+        :totable()
+
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('user-treesitter', { clear = true }),
+        pattern = filetypes,
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
+    end,
   },
 }
