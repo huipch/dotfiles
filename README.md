@@ -44,7 +44,7 @@ files say which machines get which directories:
    again.
 
 5. Linux with keyd only. Copy the keyd config to `/etc/keyd` and restart keyd. This
-   needs `sudo` and replaces everything in `/etc/keyd`:
+   replaces everything in `/etc/keyd`, and asks for `sudo` only if something changed:
 
    ```sh
    mise bootstrap
