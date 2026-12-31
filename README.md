@@ -19,7 +19,7 @@ files say which machines get which directories:
 1. Clone the repository:
 
    ```sh
-   git clone https://github.com/huipengcheng/dotfiles.git ~/dotfiles
+   git clone https://github.com/huipch/dotfiles.git ~/dotfiles
    cd ~/dotfiles
    ```
 
