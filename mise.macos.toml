@@ -1,3 +1,4 @@
 # macOS only
 [dotfiles]
 "~/.config/fish/conf.d/macos.fish" = "fish/.config/fish/conf.d/macos.fish"
+"~/.config/karabiner" = { source = "karabiner/.config/karabiner", mode = "symlink" }
