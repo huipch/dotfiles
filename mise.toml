@@ -6,6 +6,7 @@ dotfiles.root = "{{config_root}}"
 
 # Link only files that are in git, so .DS_Store and other local files are skipped
 [dotfile_groups]
+atuin = { manifest = "git" }
 bat = { manifest = "git" }
 fish = { manifest = "git", exclude = [".gitignore", "macos.fish"] }
 git = { manifest = "git" }

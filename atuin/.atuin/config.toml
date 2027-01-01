@@ -1,0 +1,7 @@
+auto_sync = false
+update_check = false
+enter_accept = true
+
+[search]
+# Share history across Fish, Zsh, and Bash
+shells = "all"
