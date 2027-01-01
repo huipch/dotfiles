@@ -13,7 +13,7 @@ if status is-interactive
     starship init fish --print-full-init | source
     zoxide init fish | source
     if type -q atuin
-        atuin init fish | source
+        atuin init fish --disable-up-arrow | source
     end
 end
 
