@@ -12,6 +12,9 @@ end
 if status is-interactive
     starship init fish --print-full-init | source
     zoxide init fish | source
+    if functions -q fzf_configure_bindings
+        fzf_configure_bindings --history=
+    end
     if type -q atuin
         atuin init fish --disable-up-arrow | source
     end

@@ -13,3 +13,20 @@ git = { manifest = "git" }
 kitty = { manifest = "git" }
 nvim = { manifest = "git" }
 starship = { manifest = "git" }
+
+[tasks.update-fzf-fish]
+description = "Update vendored patrickf1/fzf.fish files"
+run = '''
+set -eu
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git clone --depth 1 https://github.com/PatrickF1/fzf.fish.git "$tmp/fzf.fish"
+dst="{{config_root}}/fish/.config/fish"
+rm -f "$dst/conf.d/fzf.fish" "$dst/completions/fzf_configure_bindings.fish" \
+      "$dst/functions/fzf_configure_bindings.fish" "$dst"/functions/_fzf_*.fish
+mkdir -p "$dst/conf.d" "$dst/completions" "$dst/functions" "{{config_root}}/licenses"
+cp "$tmp/fzf.fish/conf.d"/*.fish "$dst/conf.d/"
+cp "$tmp/fzf.fish/completions"/*.fish "$dst/completions/"
+cp "$tmp/fzf.fish/functions"/*.fish "$dst/functions/"
+cp "$tmp/fzf.fish/LICENSE.md" "{{config_root}}/licenses/fzf.fish.LICENSE.md"
+'''
