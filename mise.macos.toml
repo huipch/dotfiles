@@ -2,3 +2,8 @@
 [dotfiles]
 "~/.config/fish/conf.d/macos.fish" = "fish/.config/fish/conf.d/macos.fish"
 "~/.config/karabiner" = { source = "karabiner/.config/karabiner", mode = "symlink" }
+
+# Leave installer-managed lines in regular startup files.
+"~/.zshenv/shared" = { line = 'source "$HOME/dotfiles/zsh/.zshenv"', position = "prepend" }
+"~/.zprofile/shared" = { line = 'source "$HOME/dotfiles/zsh/.zprofile"', position = "prepend" }
+"~/.zshrc/shared" = { line = 'source "$HOME/dotfiles/zsh/.zshrc"', position = "prepend" }
