@@ -8,7 +8,7 @@ dotfiles.root = "{{config_root}}"
 [dotfile_groups]
 atuin = { manifest = "git" }
 bat = { manifest = "git" }
-fish = { manifest = "git", exclude = [".gitignore", "macos.fish"] }
+fish = { manifest = "git", exclude = [".gitignore", "linux.fish", "macos.fish"] }
 git = { manifest = "git" }
 kitty = { manifest = "git" }
 nvim = { manifest = "git" }

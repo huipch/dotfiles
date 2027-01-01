@@ -1,0 +1,6 @@
+alias pacman='sudo pacman'
+alias pacmanclean='pacman -Qdtq | pacman -Rns -'
+alias parus='paru -S'
+alias paruss='paru -Ss'
+alias parur='paru -Rsc'
+alias paraq='paru -Q'

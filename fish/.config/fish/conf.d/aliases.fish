@@ -17,13 +17,6 @@ alias ltd 'eza -TaD --icons --ignore-glob="node_modules|.git|.vscode|.DS_Store"'
 
 alias src='exec fish'
 
-alias pacman='sudo pacman'
-alias pacmanclean='pacman -Qdtq | pacman -Rns -'
-alias parus='paru -S'
-alias paruss='paru -Ss'
-alias parur='paru -Rsc'
-alias paraq='paru -Q'
-
 alias gst='git status'
 alias gcmsg='git commit -m'
 alias ga='git add'

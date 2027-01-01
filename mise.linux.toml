@@ -1,4 +1,7 @@
 # Linux only
+[dotfiles]
+"~/.config/fish/conf.d/linux.fish" = "fish/.config/fish/conf.d/linux.fish"
+
 [dotfile_groups]
 bash = { manifest = "git" }
 bin = { manifest = "git" }
