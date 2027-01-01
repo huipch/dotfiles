@@ -29,6 +29,32 @@ autoload -Uz compinit
   fi
 }
 
+_load_uv_completion() {
+  if ! (( $+commands[uv] )); then
+    _default "$@"
+    return
+  fi
+  local script
+  script="$(uv generate-shell-completion zsh 2>/dev/null)" || { _default "$@"; return; }
+  [[ -n "$script" ]] && eval "$script" && (( $+functions[_uv] )) || { _default "$@"; return; }
+  unfunction _load_uv_completion 2>/dev/null
+  _uv "$@"
+}
+compdef _load_uv_completion uv
+
+_load_uvx_completion() {
+  if ! (( $+commands[uvx] )); then
+    _default "$@"
+    return
+  fi
+  local script
+  script="$(uvx --generate-shell-completion zsh 2>/dev/null)" || { _default "$@"; return; }
+  [[ -n "$script" ]] && eval "$script" && (( $+functions[_uvx] )) || { _default "$@"; return; }
+  unfunction _load_uvx_completion 2>/dev/null
+  _uvx "$@"
+}
+compdef _load_uvx_completion uvx
+
 # Files
 alias la='ls -lAh'
 alias ll='eza -lAg --git --group-directories-first'
