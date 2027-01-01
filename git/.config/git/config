@@ -1,6 +1,5 @@
 [user]
-	email = cheng.huipeng@outlook.com
-	name = huipch
+	useConfigOnly = true
 [init]
 	defaultBranch = main
 [core]

@@ -10,9 +10,19 @@ files say which machines get which directories:
 
 | File | Used on |
 |---|---|
-| `mise.toml` | Every machine, with the personal `.gitconfig` |
+| `mise.toml` | Every machine, including shared Git config in `~/.config/git/config` |
 | `mise.linux.toml`, `mise.macos.toml` | That system only, detected automatically |
 | `mise.local.toml` | This machine only, not in git. A group with the same name replaces the one above, a new name adds to it |
+
+### Git
+
+Git reads `~/.config/git/config` first and `~/.gitconfig` second. Shared
+preferences live in `git/.config/git/config` (with `user.useConfigOnly = true`
+and no identity), while per-machine identity, credential helpers, and overrides
+live in `~/.gitconfig`.
+
+On a work machine, keep the public `git` group and add a separate private
+`git-work` group in `mise.local.toml` to manage `~/.gitconfig`.
 
 ## New machine
 
@@ -24,8 +34,8 @@ files say which machines get which directories:
    ```
 
 2. Install mise 2026.12 or newer. On macOS, the [Brewfile](#macos-packages)
-   includes mise. Put machine-specific overrides such as a different
-   `.gitconfig` in `mise.local.toml`.
+   includes mise. Put machine-specific additions such as a separate private
+   `git-work` group in `mise.local.toml`.
 
 3. Preview, then link everything:
 
@@ -38,7 +48,13 @@ files say which machines get which directories:
    mise does not overwrite existing files. If it lists any, move them away and run it
    again.
 
-4. Linux with keyd only. Copy the keyd config to `/etc/keyd` and restart keyd. This
+4. Provision `~/.gitconfig` before running `git config --global` (create it
+   with your `[user]` section on a personal machine, or let the private
+   `git-work` group in `mise.local.toml` link it on a work machine). Without
+   `~/.gitconfig`, `git config --global` writes into the symlinked
+   `~/.config/git/config`.
+
+5. Linux with keyd only. Copy the keyd config to `/etc/keyd` and restart keyd. This
    replaces everything in `/etc/keyd`, and asks for `sudo` only if something changed:
 
    ```sh
