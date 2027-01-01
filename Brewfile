@@ -13,6 +13,8 @@ brew "bat"
 brew "eza"
 brew "fzf"
 brew "ripgrep"
+brew "fd"
+brew "atuin"
 cask "iterm2"
 cask "kitty"
 

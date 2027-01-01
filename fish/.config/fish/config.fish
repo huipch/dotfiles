@@ -12,6 +12,9 @@ end
 if status is-interactive
     starship init fish --print-full-init | source
     zoxide init fish | source
+    if type -q atuin
+        atuin init fish | source
+    end
 end
 
 function fish_greeting
