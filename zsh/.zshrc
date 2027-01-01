@@ -4,7 +4,11 @@ brew_prefix=${HOMEBREW_PREFIX:-/opt/homebrew}
 # Editors can start interactive shells without reading .zprofile.
 if [[ ! -o login && -x "$brew_prefix/bin/brew" ]]; then
   path=("$brew_prefix/bin" "$brew_prefix/sbin" $path)
+  if (( ${+_preferred_path} && ${#_preferred_path} )); then
+    path=("${_preferred_path[@]}" $path)
+  fi
 fi
+unset _preferred_path
 
 # Completions
 # Keep plugin fpath entries under opt to avoid the group-writable Homebrew share directory.

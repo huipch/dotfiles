@@ -48,6 +48,12 @@ On a work machine, keep the public `git` group and add a separate private
    mise does not overwrite existing files. If it lists any, move them away and run it
    again.
 
+   On macOS, `~/.zshenv`, `~/.zprofile`, and `~/.zshrc` stay regular files rather
+   than symlinks: `mise dot apply` only prepends a `source` line to each file,
+   leaving installer-managed lines intact. If any of those three is already a
+   symlink, back it up, replace it with a regular file before applying, and
+   remove any duplicate `source` lines so startup files are not loaded twice.
+
 4. Provision `~/.gitconfig` before running `git config --global` (create it
    with your `[user]` section on a personal machine, or let the private
    `git-work` group in `mise.local.toml` link it on a work machine). Without
