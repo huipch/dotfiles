@@ -57,6 +57,17 @@ alias batd='bat --diff'
 # Initialize Vi keymaps before fzf-tab and Atuin bind their keys.
 bindkey -v
 KEYTIMEOUT=10
+# Keep common editing keys in Vi insert mode; .end-of-line avoids accepting autosuggestions.
+bindkey -M viins '^A' beginning-of-line
+bindkey -M viins '^E' .end-of-line
+bindkey -M viins '^B' backward-char
+bindkey -M viins '^F' forward-char
+bindkey -M viins '^K' kill-line
+bindkey -M viins '^N' down-line-or-history
+bindkey -M viins '^P' up-line-or-history
+bindkey -M viins '^T' transpose-chars
+bindkey -M viins '^Y' yank
+bindkey -M viins '^_' undo
 
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':completion:*:descriptions' format '[%d]'
