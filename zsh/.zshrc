@@ -10,6 +10,10 @@ if [[ ! -o login && -x "$brew_prefix/bin/brew" ]]; then
 fi
 unset _preferred_path
 
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
 # Completions
 # Keep plugin fpath entries under opt to avoid the group-writable Homebrew share directory.
 typeset -U fpath

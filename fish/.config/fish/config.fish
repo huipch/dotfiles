@@ -1,14 +1,3 @@
-if not set -q HOMEBREW_PREFIX
-    for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew
-        if test -x $brew_bin
-            $brew_bin shellenv | source
-            break
-        end
-    end
-else if status is-login; or not contains -- "$HOMEBREW_PREFIX/bin" $PATH
-    fish_add_path --global --move --path "$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin"
-end
-
 if status is-interactive
     starship init fish --print-full-init | source
     zoxide init fish | source
@@ -58,4 +47,4 @@ end
 # set -g fish_color_autosuggestion "888"
 
 # Custom scripts from bin/
-fish_add_path --global --move --path $HOME/.local/bin
+fish_add_path --global --append --path $HOME/.local/bin

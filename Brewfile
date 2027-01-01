@@ -29,11 +29,6 @@ brew "tree-sitter-cli"
 brew "tree-sitter"
 brew "luajit"
 
-# Languages and build tools
-brew "node"
-brew "python@3.14"
-brew "uv"
-
 # Networking and file sharing
 brew "mihomo"
 cask "localsend"

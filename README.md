@@ -89,6 +89,18 @@ echo "HOMEBREW_BUNDLE_FILE_GLOBAL=$PWD/Brewfile"
 - Review and commit the Brewfile change. On the other Mac, pull and run the
   same install command. Removing a line leaves the installed package in place.
 
+## Development tools
+
+Language runtimes and SDKs (such as Go, Java, Node, Python, Maven, and uv) are
+managed with mise rather than pinned globally in this repository or installed
+via the Brewfile.
+
+- Configure per-machine defaults in `~/.config/mise/config.toml` and install
+  them with `mise install`.
+- Project directories can override versions with their own mise config; Zsh and
+  Fish activate mise automatically to switch versions as you move between
+  projects.
+
 ## Daily use
 
 Run these inside `~/dotfiles`:
