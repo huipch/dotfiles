@@ -16,6 +16,7 @@ brew "ripgrep"
 brew "fd"
 brew "atuin"
 brew "ouch"
+brew "zinit"
 cask "iterm2"
 cask "kitty"
 
